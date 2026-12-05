@@ -19,6 +19,7 @@ import {
 } from './ParticleField';
 import { SocketClient } from './SocketClient';
 import { Backdrop } from './Backdrop';
+import { BackdropStudies } from './BackdropStudies';
 import { useGardenStore } from './store';
 
 const BG = 0x0a0a0f;
@@ -110,7 +111,8 @@ async function main(): Promise<void> {
   const count = useGardenStore.getState().settings.particleCount;
   const field = createParticleInstancedField(count);
   scene.add(field.mesh);
-  const backdrop = new Backdrop();
+  // ?sky=studies selects the glsl-studies variant of the sky; without it the page is unchanged
+  const backdrop = new URLSearchParams(location.search).get('sky') === 'studies' ? new BackdropStudies() : new Backdrop();
   backdrop.bake(renderer, window.innerWidth, window.innerHeight);
   scene.add(backdrop.mesh);
 
