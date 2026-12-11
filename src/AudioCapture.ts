@@ -26,7 +26,7 @@ export class AudioCapture {
   private beatHold = 0;
   private sampleRate = 44100;
   private wavAcc: Float32Array[] = [];
-  private recordingWav = false;
+  private recordingWav: 'legacy' | 'worklet' | null = null;
 
   constructor(private readonly latency: LatencyProbe) {}
 
@@ -88,14 +88,17 @@ export class AudioCapture {
 
     // Pre-attach the AudioWorklet recorder so startWavCapture stays synchronous.
     if (isWorkletSupported()) {
-      this.workletRecorder = new WorkletRecorder();
-      void this.workletRecorder
+      const recorder = new WorkletRecorder();
+      this.workletRecorder = recorder;
+      void recorder
         .attach(ctx, this.gain)
         .then(() => {
+          if (this.workletRecorder !== recorder) return recorder.dispose();
           this.workletReady = true;
         })
         .catch(() => {
-          this.workletRecorder = null; // fall back to ScriptProcessor
+          recorder.dispose();
+          if (this.workletRecorder === recorder) this.workletRecorder = null;
         });
     }
 
@@ -144,18 +147,19 @@ export class AudioCapture {
   }
 
   startWavCapture(): void {
-    if (!this.ctx || !this.gain) return;
+    if (!this.ctx || !this.gain || this.recordingWav) return;
     if (this.workletRecorder && this.workletReady) {
       this.workletRecorder.start();
+      this.recordingWav = 'worklet';
       return;
     }
     // Legacy fallback: ScriptProcessorNode (deprecated, main-thread).
     this.wavAcc = [];
-    this.recordingWav = true;
+    this.recordingWav = 'legacy';
     if (this.wavProcessor) return;
     const proc = this.ctx.createScriptProcessor(4096, 1, 1);
     proc.onaudioprocess = (e) => {
-      if (!this.recordingWav) return;
+      if (this.recordingWav !== 'legacy') return;
       const input = e.inputBuffer.getChannelData(0);
       const copy = new Float32Array(input.length);
       copy.set(input);
@@ -170,11 +174,14 @@ export class AudioCapture {
   }
 
   stopWavCaptureAndConcat(): { samples: Float32Array; sampleRate: number } | null {
-    if (this.workletRecorder && this.workletReady && this.ctx) {
-      return this.workletRecorder.stopAndConcat(this.ctx.sampleRate);
+    // Module setup may finish mid-take. Drain only the recorder that started it.
+    const backend = this.recordingWav;
+    this.recordingWav = null;
+    if (!backend || !this.ctx) return null;
+    if (backend === 'worklet') {
+      return this.workletRecorder?.stopAndConcat(this.ctx.sampleRate) ?? null;
     }
-    this.recordingWav = false;
-    if (!this.wavAcc.length || !this.ctx) return null;
+    if (!this.wavAcc.length) return null;
     let len = 0;
     for (const c of this.wavAcc) len += c.length;
     const out = new Float32Array(len);
@@ -204,7 +211,7 @@ export class AudioCapture {
   }
 
   stop(): void {
-    this.recordingWav = false;
+    this.recordingWav = null;
     this.wavAcc = [];
     this.workletRecorder?.dispose();
     this.workletRecorder = null;
