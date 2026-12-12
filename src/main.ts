@@ -1,3 +1,4 @@
+import { setupPostcard } from "./postcard";
 import './style.css';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -318,6 +319,7 @@ async function main(): Promise<void> {
   const tmpCam = new THREE.Vector3();
   const camWorld = new THREE.Vector3(); // hoisted: avoid per-frame allocation
   let rafPending = false;
+  const captureFrame = setupPostcard(canvas);
 
   function animate(): void {
     if (document.hidden) {
@@ -372,6 +374,7 @@ async function main(): Promise<void> {
     memoryHall.tickRecording(tRec, sampleKeyframe);
 
     composer.render();
+    captureFrame();
     latency.markVisualFrame();
     latency.tickOverlay();
   }

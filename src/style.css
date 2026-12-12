@@ -291,3 +291,35 @@ body {
 .gui-mount .lil-gui.root {
   width: 100%;
 }
+
+#postcard, #card button, #card a {
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: #24263c;
+  color: #fff;
+  text-decoration: none;
+  font: 500 14px system-ui;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+#postcard { margin-left: auto; }
+#card {
+  background: #141627;
+  color: #f1f0ff;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  width: min(92vw, 680px);
+  text-align: center;
+  padding: 18px 18px 26px;
+}
+#card::backdrop { background: rgba(5, 6, 14, .78); }
+#card h2 { margin: 0 0 16px; font-size: 20px; font-weight: 500; }
+#card form { position: absolute; top: 10px; right: 10px; }
+#card img { max-height: 55dvh; max-width: 100%; border-radius: 12px; }
+#card p { color: #c0c2dc; margin: 12px 0 20px; }
+#card a { background: #bcb9ff; color: #151532; }
+@media (max-width: 440px) {
+  .top-bar { gap: 5px; padding-left: 10px; }
+  .top-bar .gh-star, #postcard { font-size: 12px; padding: 9px 7px; }
+  .bottom-bar { flex-wrap: wrap; gap: 5px; max-width: calc(100% - 20px); }
+}
