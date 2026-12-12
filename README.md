@@ -99,3 +99,26 @@ Issues and pull requests are welcome. Issues labelled [`good first issue`](https
 ## More by Lyrapower
 
 Playable in the browser: [蟒行记 MangXingJi](https://lyrapower.github.io/Lyrapower/mangxingji/) (learn Python in five-minute sessions) · [地球Online · 玩家指南](https://lyrapower.github.io/Lyrapower/earth-online-guide/) (seven Chinese classics, bilingual, narrated) · [Night Shift · 港城夜班](https://lyrapower.github.io/Lyrapower/night-shift/) · [all works](https://lyrapower.github.io/Lyrapower/)
+
+## Make a postcard
+
+Choose **Snapshot** while the garden is moving. Preview the rendered frame and
+choose **Save PNG**. On browsers with file sharing, **Share** opens the system
+share sheet with one PNG. No microphone permission is needed. Audio, saved
+sessions and interface controls are excluded. Cancelling leaves the preview
+available. Close it to discard the temporary image URL.
+
+To exercise the built app locally, install Playwright for Python, Chromium and
+Pillow, then run these commands from the repository root (two terminals).
+
+```sh
+npm run build:pages
+npm run preview -- --base=/voice-garden/ --host 127.0.0.1 --port 5280 --strictPort
+```
+
+```sh
+python3 scripts/snapshot_smoke.py
+```
+
+The smoke test decodes real WebGL downloads at two sizes. It simulates the
+native share API and a failed encoder. Device share sheets need separate checks.

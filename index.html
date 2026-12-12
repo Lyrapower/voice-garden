@@ -18,6 +18,7 @@
     <div id="app-root">
       <header class="top-bar">
         <span class="title">Voice Garden</span>
+        <button id="postcard" type="button" disabled>Snapshot</button>
         <a class="gh-star" href="https://github.com/Lyrapower/voice-garden" target="_blank" rel="noopener">★ Star on GitHub</a>
       </header>
       <canvas id="c"></canvas>
@@ -31,6 +32,14 @@
       </footer>
       <div id="latency-overlay" class="latency-overlay" aria-live="polite"></div>
       <div id="gui-mount" class="gui-mount" aria-label="Settings"></div>
+      <dialog id="card" aria-labelledby="card-title">
+        <form method="dialog"><button aria-label="Close snapshot">×</button></form>
+        <h2 id="card-title">Your garden</h2>
+        <img alt="Captured particle field" hidden />
+        <p role="status"></p>
+        <a download="voice-garden.png" hidden>Save PNG</a>
+        <button type="button" id="share-card" hidden>Share</button>
+      </dialog>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
