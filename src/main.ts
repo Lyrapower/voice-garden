@@ -86,10 +86,28 @@ async function main(): Promise<void> {
   const memoryRoot = document.querySelector<HTMLElement>('#memory-hall');
   if (!memoryRoot) throw new Error('Missing memory hall');
   const memoryHall = new MemoryHall(memoryRoot);
-  await memoryHall.init();
+  // A private window may deny IndexedDB. The demo and microphone do not
+  // depend on it and must not wait on a blocked database open.
+  const recordingReady = memoryHall.init().then(() => true, () => false);
+  const notice = document.createElement('p');
+  notice.setAttribute('role', 'status');
+  notice.className = 'session-notice';
+  notice.hidden = true;
+  document.querySelector('#app-root')!.append(notice);
+  function report(message: string) {
+    notice.textContent = message;
+    notice.hidden = !message;
+  }
+  const context = canvas.getContext('webgl2', { powerPreference: 'high-performance' });
+  if (!context) {
+    report('WebGL 2 is unavailable. Enable graphics acceleration and reload to open Voice Garden.');
+    document.querySelectorAll<HTMLButtonElement>('.bottom-bar button').forEach(b => b.disabled = true);
+    memoryRoot.hidden = true;
+    return;
+  }
 
   const renderer = new THREE.WebGLRenderer({
-    canvas,
+    canvas, context,
     antialias: false,
     powerPreference: 'high-performance',
     alpha: false,
@@ -297,8 +315,21 @@ async function main(): Promise<void> {
     }
   });
 
-  folder.add({ 'Record session': () => btnRecord?.click() }, 'Record session');
+  const recordControl = folder.add({ 'Record session': () => btnRecord?.click() }, 'Record session').disable();
+  let canRecord = false;
+  void recordingReady.then(ok => {
+    canRecord = ok;
+    if (ok) recordControl.enable();
+    else report('Local storage is unavailable. Recording is off. The demo and microphone still work.');
+  });
   btnRecord?.addEventListener('click', () => {
+    if (!canRecord || useGardenStore.getState().isRecording || btnStop?.disabled) return;
+    if (!audio.getAudioContext()) {
+      report('Play the demo or turn on the microphone before recording.');
+      return;
+    }
+    recordControl.disable();
+    report('');
     recordT0 = performance.now();
     memoryHall.startRecording();
     btnRecord.hidden = true;
@@ -309,9 +340,18 @@ async function main(): Promise<void> {
   btnStop?.addEventListener('click', async () => {
     const vf = controller.getVoiceFreq();
     const ai = socket.getLatest().aiFreq;
-    await memoryHall.stopRecording(sampleKeyframe, vf, ai);
-    btnStop!.hidden = true;
-    recInd!.hidden = true;
+    if (btnStop.disabled || !useGardenStore.getState().isRecording) return;
+    btnStop.disabled = true;
+    try {
+      await memoryHall.stopRecording(sampleKeyframe, vf, ai);
+    } catch {
+      report('Recording could not be saved. Check the audio source and available local storage.');
+    } finally {
+      btnStop.disabled = false;
+      btnStop.hidden = true;
+      recInd!.hidden = true;
+      recordControl.enable();
+    }
   });
 
   let last = performance.now();

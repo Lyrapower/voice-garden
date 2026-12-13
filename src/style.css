@@ -291,3 +291,17 @@ body {
 .gui-mount .lil-gui.root {
   width: 100%;
 }
+
+.session-notice {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 26rem);
+  padding: 1rem;
+  background: #141628;
+  color: var(--fg);
+  border-radius: 1rem;
+  line-height: 1.5;
+  z-index: 5;
+}
