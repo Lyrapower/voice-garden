@@ -1,3 +1,4 @@
+import { setupPostcard } from "./postcard";
 import './style.css';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -81,6 +82,21 @@ async function main(): Promise<void> {
   if (!latencyEl) throw new Error('Missing latency overlay');
   const guiMount = document.querySelector<HTMLElement>('#gui-mount');
   if (!guiMount) throw new Error('Missing gui mount');
+
+  // Header height changes when its title wraps or the safe-area inset changes.
+  const header = document.querySelector<HTMLElement>('.top-bar');
+  if (header) {
+    const updateHeaderEdge = () => document.documentElement.style.setProperty(
+      '--top-bar-bottom', `${Math.ceil(header.getBoundingClientRect().bottom)}px`,
+    );
+    updateHeaderEdge();
+    try {
+      new ResizeObserver(updateHeaderEdge).observe(header, { box: 'border-box' });
+    } catch {
+      // Initial measurement and window resize still work without this optional API.
+    }
+    window.addEventListener('resize', updateHeaderEdge);
+  }
 
   const latency = createLatencyOverlay(latencyEl);
   const memoryRoot = document.querySelector<HTMLElement>('#memory-hall');
@@ -358,6 +374,7 @@ async function main(): Promise<void> {
   const tmpCam = new THREE.Vector3();
   const camWorld = new THREE.Vector3(); // hoisted: avoid per-frame allocation
   let rafPending = false;
+  const captureFrame = setupPostcard(canvas);
 
   function animate(): void {
     if (document.hidden) {
@@ -412,6 +429,7 @@ async function main(): Promise<void> {
     memoryHall.tickRecording(tRec, sampleKeyframe);
 
     composer.render();
+    captureFrame();
     latency.markVisualFrame();
     latency.tickOverlay();
   }
