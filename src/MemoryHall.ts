@@ -88,7 +88,7 @@ export class MemoryHall {
     if (wav && wav.samples.length > 0) {
       audioBlob = encodeWavMono(wav.samples, wav.sampleRate);
     } else {
-      audioBlob = new Blob([], { type: 'audio/wav' });
+      throw new Error('No audio samples captured');
     }
     const metadata: SessionMetadata = {
       id,
@@ -107,7 +107,8 @@ export class MemoryHall {
         metadata,
       }),
     };
-    if (this.db) await this.db.put(STORE, row);
+    if (!this.db) throw new Error('Session storage unavailable');
+    await this.db.add(STORE, row);
     await this.refreshList();
     void aiFreq;
   }

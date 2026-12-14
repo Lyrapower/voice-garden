@@ -4,6 +4,7 @@
   --fg: #c8cad8;
   --accent: #7a8fb8;
   --bar-bg: rgba(10, 10, 15, 0.72);
+  --top-bar-bottom: calc(env(safe-area-inset-top) + 66px);
 }
 
 * {
@@ -88,7 +89,7 @@ body {
 
 .memory-hall {
   position: fixed;
-  top: 48px;
+  top: calc(var(--top-bar-bottom) + 8px);
   right: 12px;
   bottom: 56px;
   width: 200px;
@@ -103,6 +104,11 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+/* Keep the unavailable-renderer state hidden even with the flex layout. */
+.memory-hall[hidden] {
+  display: none;
 }
 
 .memory-card {
@@ -201,6 +207,10 @@ body {
   .latency-overlay {
     bottom: calc(60px + env(safe-area-inset-bottom));
   }
+
+  .memory-hall:not([hidden]):has(.memory-card) ~ .latency-overlay {
+    display: none;
+  }
 }
 
 /* one primary action, one secondary */
@@ -260,7 +270,7 @@ body {
 }
 
 .gui-mount {
-  top: calc(env(safe-area-inset-top) + 66px);
+  top: calc(var(--top-bar-bottom) + 8px);
   right: var(--edge);
 }
 
@@ -322,4 +332,18 @@ body {
   .top-bar { gap: 5px; padding-left: 10px; }
   .top-bar .gh-star, #postcard { font-size: 12px; padding: 9px 7px; }
   .bottom-bar { flex-wrap: wrap; gap: 5px; max-width: calc(100% - 20px); }
+}
+
+.session-notice {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 26rem);
+  padding: 1rem;
+  background: #141628;
+  color: var(--fg);
+  border-radius: 1rem;
+  line-height: 1.5;
+  z-index: 5;
 }
