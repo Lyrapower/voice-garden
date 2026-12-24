@@ -18,4 +18,4 @@ jobs:
       - run: npm test
       - run: npm run build:pages
       - name: Both pages are in the build
-        run: test -s dist/index.html && test -s dist/lyra/index.html && test -s dist/lyra/body.bin
+        run: test -s dist/index.html && grep -q lyrapower.github.io dist/lyra/index.html

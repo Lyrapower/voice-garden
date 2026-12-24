@@ -7,8 +7,6 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: true,
     target: 'es2022',
-    // The visualizer at /, the portfolio at /lyra/.
-    rollupOptions: { input: ['index.html', 'lyra/index.html'] },
   },
   server: {
     port: 5173,
