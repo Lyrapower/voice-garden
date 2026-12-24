@@ -1,8 +1,22 @@
-# Voice Garden — audio-reactive particles in your browser
+# Voice Garden
 
-**[▶ Open the live demo](https://lyrapower.github.io/voice-garden/)** · it moves on its own; press **▶ Play demo track** to hear it, or **Mic on** and talk, sing or play music. If it makes you smile, a ⭐ helps other people find it.
+**Turn sound into a galaxy. Save a piece of it.**
 
-![Voice Garden: 100,000 particles turning as a gold, magenta and cyan spiral over a night sky and a planet's edge](docs/demo.gif)
+A real-time particle world that breathes with your voice or music. The garden runs in your browser; start with the silent, moving field or use the sound controls when you're ready.
+
+[![Voice Garden: 100,000 particles turning as a gold, magenta and cyan spiral over a night sky and a planet's edge](docs/demo.gif)](https://lyrapower.github.io/voice-garden/)
+
+**[▶ Enter the garden](https://lyrapower.github.io/voice-garden/)** · [Make a postcard](#make-a-postcard) · [Render an offline video](https://github.com/Lyrapower/voice-garden-render)
+
+### Try it in 30 seconds
+
+1. Open the garden. The visual field is already moving, with no account, microphone or server required.
+2. Orbit the field; change the flow, glow or colour settings. For sound-reactive motion, use **Mic on** or **▶ Play demo track**.
+3. Choose **Snapshot → Save PNG**, or **Share** on supported browsers. Only the rendered image is shared; no audio or saved session is included.
+
+If the garden is worth revisiting, consider starring the project. No account or cloud key is required to use the garden itself.
+
+## Run locally
 
 ```bash
 git clone https://github.com/Lyrapower/voice-garden && cd voice-garden
