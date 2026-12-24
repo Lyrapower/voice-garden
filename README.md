@@ -2,7 +2,7 @@
 
 **Turn sound into a galaxy. Save a piece of it.**
 
-A real-time particle world that breathes with your voice or music. The garden runs in your browser; start with the silent, moving field or use the sound controls when you're ready.
+Watch 100,000 particles move with your voice or music. Save a frame as a postcard. The garden runs in your browser; start with the silent, moving field or use the sound controls when you're ready.
 
 [![Voice Garden: 100,000 particles turning as a gold, magenta and cyan spiral over a night sky and a planet's edge](docs/demo.gif)](https://lyrapower.github.io/voice-garden/)
 
@@ -11,7 +11,7 @@ A real-time particle world that breathes with your voice or music. The garden ru
 ### Try it in 30 seconds
 
 1. Open the garden. The visual field is already moving, with no account, microphone or server required.
-2. Orbit the field; change the flow, glow or colour settings. For sound-reactive motion, use **Mic on** or **▶ Play demo track**.
+2. Orbit the field and adjust the flow, glow or colour. For sound-reactive motion, use **Mic on** or **▶ Play demo track**.
 3. Choose **Snapshot → Save PNG**, or **Share** on supported browsers. Only the rendered image is shared; no audio or saved session is included.
 
 If the garden is worth revisiting, consider starring the project. No account or cloud key is required to use the garden itself.
