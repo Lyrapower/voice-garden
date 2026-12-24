@@ -259,7 +259,7 @@ addEventListener('pointermove', (e) => {
   kick();
 }, { passive: false });
 const end = (e: PointerEvent) => {
-  if (dragging && e.type === 'pointerup' && moved < 8 && Math.abs(shown - 2) < 0.35) place(e);
+  if (dragging && e.type === 'pointerup' && moved < 8 && Math.abs(at - 2) < 0.35) place(e);
   if (e.timeStamp - lastMove > 80) spin = 0;
   dragging = false;
   root.classList.remove('drag');
