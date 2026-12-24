@@ -1,10 +1,10 @@
+[![Make a sound and watch it become a galaxy: 100,000 particles moving with music over a night sky](docs/hero.webp)](https://lyrapower.github.io/voice-garden/)
+
 # Voice Garden
 
-**Turn sound into a galaxy. Save a piece of it.**
+**Make a sound. Watch it become a galaxy.**
 
-Watch 100,000 particles move with your voice or music. Save a frame as a postcard. The garden runs in your browser; start with the silent, moving field or use the sound controls when you're ready.
-
-[![Voice Garden: 100,000 particles turning as a gold, magenta and cyan spiral over a night sky and a planet's edge](docs/demo.gif)](https://lyrapower.github.io/voice-garden/)
+100,000 particles move with your voice or your music, right in the browser. Keep a frame as a postcard.
 
 **[▶ Enter the garden](https://lyrapower.github.io/voice-garden/)** · [Make a postcard](#make-a-postcard) · [Render an offline video](https://github.com/Lyrapower/voice-garden-render)
 
@@ -14,7 +14,9 @@ Watch 100,000 particles move with your voice or music. Save a frame as a postcar
 2. Orbit the field and adjust the flow, glow or colour. For sound-reactive motion, use **Mic on** or **▶ Play demo track**.
 3. Choose **Snapshot → Save PNG**, or **Share** on supported browsers. Only the rendered image is shared; no audio or saved session is included.
 
-If the garden is worth revisiting, consider starring the project. No account or cloud key is required to use the garden itself.
+<sub>The film above is this field driven by the demo track, rendered with [voice-garden-render](https://github.com/Lyrapower/voice-garden-render).</sub>
+
+If you would come back to it, a ⭐ helps the next person find it.
 
 ## Run locally
 
