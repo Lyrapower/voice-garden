@@ -1,0 +1,11 @@
+body.bin
+  40,000 points sampled from the RELAE body model (https://github.com/Lyrapower/bodymap),
+  derived from Z-Anatomy (https://github.com/Z-Anatomy/Models-of-human-anatomy), itself derived
+  from BodyParts3D, The Database Center for Life Science (https://lifesciencedb.jp/bp3d/).
+  Changes: surfaces reduced to random points with normals by scripts/sample-body.py.
+  License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  This license applies to body.bin, not to the MIT-licensed code around it.
+
+Fonts
+  Marcellus, Copyright (c) 2012 Brian J. Bonislawsky DBA Astigmatic (AOETI). SIL Open Font License 1.1.
+  Hanken Grotesk, Copyright 2021 The Hanken Grotesk Project Authors. SIL Open Font License 1.1.

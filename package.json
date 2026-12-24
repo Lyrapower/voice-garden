@@ -12,6 +12,8 @@
     "zip": "npm run build && rm -f garden-dist.zip && (cd dist && zip -r ../garden-dist.zip .)"
   },
   "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
     "@types/three": "^0.170.0",
     "typescript": "~5.6.2",
     "vite": "^6.0.1",

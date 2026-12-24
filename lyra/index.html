@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lyra Wang: independent research and open-source software</title>
+<meta name="description" content="Lyra Wang builds software you can see, touch and check for yourself: a galaxy that moves with sound, a 3D body for pain, a gate for AI agent handoffs, and a 35-site tetrahedron.">
+<link rel="canonical" href="https://lyrapower.github.io/voice-garden/lyra/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lyrapower.github.io/voice-garden/lyra/">
+<meta property="og:title" content="Lyra Wang">
+<meta property="og:description" content="Sixty thousand particles, five things to try. Independent research and open-source software.">
+<meta property="og:image" content="https://lyrapower.github.io/voice-garden/lyra/card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Ring Nebula drawn in particles beside the name Lyra Wang">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230c0d1c'/%3E%3Cpath d='M24 5Q25.6 22.4 43 24 25.6 25.6 24 43 22.4 25.6 5 24 22.4 22.4 24 5' fill='%23eecda0'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lyra Wang","alternateName":"Lyrapower","url":"https://lyrapower.github.io/voice-garden/lyra/","jobTitle":"Independent researcher and software developer","sameAs":["https://github.com/Lyrapower"]}</script>
+<script type="module" src="/src/lyra/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#work" data-t="skip">Skip to the work</a>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1Q25.8 22.2 47 24 25.8 25.8 24 47 22.2 25.8 1 24 22.2 22.2 24 1"/></svg><span>Lyra Wang</span></a>
+  <nav aria-label="Main">
+    <a href="#work" data-t="nav.work">Work</a>
+    <a href="#research" data-t="nav.research">Research</a>
+    <a href="#about" data-t="nav.about">About</a>
+    <a href="https://github.com/Lyrapower">GitHub</a>
+    <button id="lang" type="button" lang="zh">中文</button>
+    <button id="motion" type="button" aria-label="Pause motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="on" d="M5 3v10M11 3v10"/><path class="off" d="M5 3l8 5-8 5z"/></svg></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="scene hero" data-form="ring">
+    <div class="copy">
+      <h1>Lyra Wang</h1>
+      <p class="lead" data-t="hero.lead">Independent research and open-source software, made so you can see it, touch it and check it for yourself.</p>
+      <p class="act"><a class="primary" href="#work" data-t="hero.go">Start with a galaxy</a></p>
+      <p class="fine" data-t="hero.fine">This is the Ring Nebula, in the constellation Lyra. Drag to turn it.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="work" data-form="galaxy">
+    <div class="copy">
+      <h2 data-t="vg.h">Make a sound. Watch it become a galaxy.</h2>
+      <p data-t="vg.p">Voice Garden listens to your microphone or a demo track and moves 100,000 particles with it. It all happens in the browser, and nothing is uploaded.</p>
+      <p class="act"><button class="primary" id="play" type="button" aria-pressed="false" data-t="vg.play">Play music into this field</button></p>
+      <p class="links"><a href="https://lyrapower.github.io/voice-garden/" data-t="vg.open">Open Voice Garden</a><a href="https://github.com/Lyrapower/voice-garden" data-t="source">Source code</a></p>
+    </div>
+  </section>
+
+  <section class="scene" id="relae" data-form="skin">
+    <div class="copy">
+      <h2 data-t="re.h">Where does it hurt?</h2>
+      <p data-t="re.p">It is the first thing a doctor asks, and hard to put into words. RELAE lets you point to the place on a 3D body, describe how it feels, and bring one page to the appointment.</p>
+      <p class="act"><button class="primary" id="bones" type="button" aria-pressed="false" data-t="re.bones">Look at the bones</button></p>
+      <p class="state" id="mark" role="status" data-t="re.tap">Tap the body to leave a mark.</p>
+      <p class="links"><a href="https://lyrapower.github.io/bodymap/" data-t="re.open">Open RELAE</a><a href="https://github.com/Lyrapower/bodymap" data-t="source">Source code</a></p>
+    </div>
+  </section>
+
+  <section class="scene" id="gate" data-form="page">
+    <div class="copy">
+      <h2 data-t="cg.h">The agent says it’s done. Is this still the same file?</h2>
+      <p data-t="cg.p">A tool can report success and the file can change before the next step reads it. Contract Gate checks the bytes again at the moment they are handed over.</p>
+      <p class="act"><button class="primary" id="tamper" type="button" aria-pressed="false" data-t="cg.change">Change one digit</button></p>
+      <dl class="hash" id="hash" role="status">
+        <div><dt data-t="cg.approved">Approved</dt><dd id="h0">…</dd></div>
+        <div><dt data-t="cg.now">Now</dt><dd id="h1">…</dd></div>
+        <div class="verdict"><dt data-t="cg.verdict">Handoff</dt><dd id="verdict">…</dd></div>
+      </dl>
+      <p class="links"><a href="https://github.com/Lyrapower/contract-gate" data-t="cg.open">Open Contract Gate</a></p>
+      <p class="fine" data-t="cg.fine">The SHA-256 fingerprints above are computed in your browser. This is the idea in miniature, not the tool itself.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="research" data-form="lattice">
+    <div class="copy">
+      <h2 data-t="dc.h">The diamond constant</h2>
+      <p data-t="dc.p">Stack five triangular layers and you get 35 sites. The first five shells of a three-dimensional harmonic oscillator also hold 35 spatial orbitals. How far does the correspondence go?</p>
+      <div class="stepper"><button id="minus" type="button" aria-label="Remove a layer">−</button><output id="sites" aria-live="polite">5 layers, 35 sites</output><button id="plus" type="button" aria-label="Add a layer">+</button></div>
+      <p class="links"><a href="https://doi.org/10.5281/zenodo.25113187" data-t="dc.open">Read the preprint</a></p>
+    </div>
+  </section>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h" data-t="more.h">More to open</h2>
+    <ul>
+      <li><a href="https://lyrapower.github.io/Lyrapower/mangxingji/"><img src="./mangxingji.webp" alt="" width="640" height="360" loading="lazy"><span class="n">蟒行记</span><span class="d" data-t="more.mx">A Python game for spare minutes. Read a few lines, guess what they print. In Chinese.</span></a></li>
+      <li><a href="https://lyrapower.github.io/Lyrapower/earth-online-guide/"><img src="./earth.webp" alt="" width="640" height="360" loading="lazy"><span class="n">地球Online</span><span class="d" data-t="more.eo">Seven Chinese classics as a player’s guide to Earth, with paintings and read-aloud.</span></a></li>
+      <li><a href="https://github.com/Lyrapower/voice-garden-render"><img src="./render.webp" alt="" width="640" height="360" loading="lazy"><span class="n">Voice Garden Render</span><span class="d" data-t="more.vr">Turns an audio file into a particle film, frame by frame, from the command line.</span></a></li>
+      <li><a href="https://github.com/Lyrapower/ple-maker-checker"><img src="./checker.webp" alt="" width="640" height="360" loading="lazy"><span class="n">Maker Checker</span><span class="d" data-t="more.mc">What if an AI reviewer’s fix makes things worse? Compares the repair and can roll it back.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="scene last" id="about" data-form="lyra">
+    <div class="copy">
+      <h2 data-t="ab.h">The name is a constellation</h2>
+      <p data-t="ab.p1">I’m Lyra Wang, an independent AI researcher and software developer in San Diego. I publish my work as Lyrapower.</p>
+      <p data-t="ab.p2">My background is in audit and finance, and it left me with one question I bring to all software: what evidence would let someone else verify the result?</p>
+      <p class="act"><a class="primary" href="https://github.com/Lyrapower" data-t="ab.go">Follow the work on GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-t="foot">Body model derived from <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> and <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, reduced to points, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Star positions are J2000.</p>
+  <p>© 2026 Lyra Wang</p>
+</footer>
+</body>
+</html>
