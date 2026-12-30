@@ -347,3 +347,14 @@ body {
   line-height: 1.5;
   z-index: 5;
 }
+
+/* Direct links from the README. Highlight the requested control without autoplay. */
+#btn-demo:target, #postcard:target {
+  outline: 2px solid #89f4ed;
+  outline-offset: 3px;
+  box-shadow: 0 0 18px #47cacc55;
+}
+@media (max-width: 480px) {
+  .bottom-bar { flex-wrap: wrap; gap: 8px; }
+  .bottom-bar button { min-height: 44px; padding-inline: 10px; }
+}

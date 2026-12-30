@@ -4,9 +4,9 @@
 
 **Make a sound. Watch it become a galaxy.**
 
-100,000 particles move with your voice or your music, right in the browser. Keep a frame as a postcard.
+**[Try without a microphone](https://lyrapower.github.io/voice-garden/#btn-demo)** · **[Make a silent postcard](https://lyrapower.github.io/voice-garden/#postcard)** · [Render an offline video](https://github.com/Lyrapower/voice-garden-render)
 
-**[▶ Enter the garden](https://lyrapower.github.io/voice-garden/)** · [Make a postcard](#make-a-postcard) · [Render an offline video](https://github.com/Lyrapower/voice-garden-render)
+A Three.js visualizer turns sound into motion across 100,000 particles. Start with the outlined button. Nothing plays until you press it.
 
 ### Try it in 30 seconds
 
@@ -16,7 +16,7 @@
 
 <sub>The film above is this field driven by the demo track, rendered with [voice-garden-render](https://github.com/Lyrapower/voice-garden-render).</sub>
 
-If you would come back to it, a ⭐ helps the next person find it.
+**Try a listening experiment.** Keep the camera still. Play the demo, pause it, then play it again. Watch the glow on sharp beats and the colour as the sound brightens. The spiral keeps moving even in silence. [See how audio drives the field](src/Controller.ts).
 
 ## Run locally
 
