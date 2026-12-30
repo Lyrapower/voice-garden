@@ -8,6 +8,19 @@
 
 A Three.js visualizer turns sound into motion across 100,000 particles. Start with the outlined button. Nothing plays until you press it.
 
+### Put it in your own player
+
+[**Open Field Notes**](https://lyrapower.github.io/voice-garden/field-notes/) · [Install the engine](ENGINE.md) · [Player source](examples/field-notes/player.js)
+
+Bring an existing Web Audio analyser or level values. Draw into a canvas, or add a particle layer to your Three.js scene. Your player keeps control of the audio, timing and permissions.
+
+```js
+import { createGarden } from 'voice-garden'
+const garden = createGarden(canvas)
+// In your existing animation loop
+garden.render(audio.currentTime, analyser)
+```
+
 ### Try it in 30 seconds
 
 1. Open the garden. The visual field is already moving, with no account, microphone or server required.
