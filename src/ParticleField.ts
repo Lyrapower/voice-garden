@@ -11,6 +11,10 @@ export function uniform(m: { uniforms: Record<string, THREE.IUniform> }, name: s
 const vertInstanced = /* glsl */ `
 precision highp float;
 attribute vec3 particleBase;
+#ifdef GARDEN_TARGET
+attribute vec3 gardenTarget;
+uniform float uTargetMix;
+#endif
 attribute float particleSeed;
 // modelViewMatrix, projectionMatrix (and uv) are declared by THREE.ShaderMaterial; redeclaring them fails to compile.
 uniform vec3 uCameraPos;
@@ -129,6 +133,10 @@ void main() {
   vec3 flow = curlNoise(p) * vec3(1.0, 0.35, 1.0) * (1.6 + u_audioRMS * 7.0) * mix(0.4, 1.0, u_coherence); // mostly in the disk's plane, so the arms stay readable
   vec3 displaced = base + flow * u_dispersion;
 
+  #ifdef GARDEN_TARGET
+  displaced = mix(displaced, gardenTarget, uTargetMix);
+  ends = mix(ends, 1.0, uTargetMix);
+  #endif
   vec3 worldPos = displaced;
   vec3 toCam = normalize(uCameraPos - worldPos);
   vec3 upRef = abs(toCam.y) > 0.95 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
@@ -399,13 +407,15 @@ export function applyInstancedLiveUniforms(
 }
 
 /** InstancedMesh variant kept for API parity: same curl field, billboard quads (optional swap). */
-export function createParticleInstancedField(count: number): {
+export function createParticleInstancedField(count: number, capacity = 200_000): {
   mesh: THREE.InstancedMesh;
   material: THREE.ShaderMaterial;
   setCount: (n: number) => void;
   dispose: () => void;
 } {
-  const maxCount = 200_000;
+  if (!Number.isInteger(capacity) || capacity < 1000 || capacity > 200000)
+    throw new RangeError('Invalid field capacity');
+  const maxCount = capacity;
   const capped = Math.min(maxCount, Math.max(1000, Math.floor(count)));
   const geo = new THREE.PlaneGeometry(1, 1);
   const { positions, seeds } = fillParticles(maxCount);
@@ -446,6 +456,7 @@ export function createParticleInstancedField(count: number): {
       mesh.count = Math.min(maxCount, Math.max(1000, Math.floor(n)));
     },
     dispose() {
+      mesh.dispose();
       geo.dispose();
       material.dispose();
     },

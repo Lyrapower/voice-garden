@@ -124,6 +124,7 @@ const OVERSCAN = 1.35;
 
 export class Backdrop {
   readonly mesh: THREE.Mesh;
+  private disposed = false;
   private target: THREE.WebGLRenderTarget | null = null;
   private readonly show: THREE.ShaderMaterial;
 
@@ -143,11 +144,12 @@ export class Backdrop {
 
   /** Bake the sky for a viewport of w x h CSS pixels. Cheap enough to redo on resize. */
   bake(renderer: THREE.WebGLRenderer, w: number, h: number): void {
+    if (this.disposed) throw new Error('Backdrop disposed');
+    if (![w, h].every(n => Number.isFinite(n) && n >= 0)) throw new RangeError('Invalid sky size');
     const scale = Math.min(1.5, renderer.getPixelRatio());
     const H = Math.max(256, Math.min(1600, Math.round(h * scale)));
     const W = Math.max(256, Math.min(4096, Math.round(w * scale * OVERSCAN)));
-    this.target?.dispose();
-    this.target = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
+    const next = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
     const mat = new THREE.ShaderMaterial({
       vertexShader: bakeVert,
       fragmentShader: bakeFrag,
@@ -158,12 +160,31 @@ export class Backdrop {
     scene.add(quad);
     const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const prev = renderer.getRenderTarget();
-    renderer.setRenderTarget(this.target);
-    renderer.render(scene, cam);
-    renderer.setRenderTarget(prev);
-    mat.dispose();
-    quad.geometry.dispose();
-    this.show.uniforms.uTex!.value = this.target.texture;
+    const face = renderer.getActiveCubeFace(), mip = renderer.getActiveMipmapLevel();
+    try {
+      renderer.setRenderTarget(next);
+      renderer.render(scene, cam);
+    } catch (error) {
+      next.dispose();
+      throw error;
+    } finally {
+      renderer.setRenderTarget(prev, face, mip);
+      mat.dispose();
+      quad.geometry.dispose();
+    }
+    this.target?.dispose();
+    this.target = next;
+    this.show.uniforms.uTex!.value = next.texture;
+  }
+
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.mesh.removeFromParent();
+    this.mesh.geometry.dispose();
+    this.show.dispose();
+    this.target?.dispose();
+    this.target = null;
   }
 
   /** Pan slowly with the camera's orbit angle (radians): four orbits sweep the sky across and back. Slow enough that
