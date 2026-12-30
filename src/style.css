@@ -358,3 +358,17 @@ body {
   .bottom-bar { flex-wrap: wrap; gap: 8px; }
   .bottom-bar button { min-height: 44px; padding-inline: 10px; }
 }
+
+/* colour sets */
+.looks { display: flex; align-items: center; gap: 2px; }
+.looks button { position: relative; width: 32px; height: 36px; padding: 0; border: 0; background-clip: content-box !important; cursor: pointer; border-radius: 50%; }
+.looks button { padding: 8px 6px; }
+.looks button::after { content: ''; position: absolute; inset: 4px 2px; border: 1.5px solid transparent; border-radius: 50%; }
+.looks button[aria-pressed='true']::after { border-color: #ffffffd9; }
+.looks button:focus-visible::after { border-color: #7fd6ff; }
+/* on a phone the colour row makes the bar two rows high: keep the readout above it */
+@media (max-width: 480px) {
+  .looks button { height: 44px; padding: 12px 6px; }
+  .looks button::after { inset: 8px 2px; }
+}
+@media (max-width: 420px) { .latency-overlay { bottom: calc(132px + env(safe-area-inset-bottom)); } }

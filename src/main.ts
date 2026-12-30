@@ -21,6 +21,7 @@ import {
 import { SocketClient } from './SocketClient';
 import { Backdrop } from './Backdrop';
 import { useGardenStore } from './store';
+import { PRESETS, paletteFromSearch, paletteLink, parsePalette } from './palettes';
 
 const BG = 0x0a0a0f;
 // The camera orbits outside the cloud (radius up to ~60 x dispersion) so the field reads as one glowing body with dark
@@ -256,6 +257,48 @@ async function main(): Promise<void> {
   const guiParams = { ...useGardenStore.getState().settings };
   const gui = new GUI({ container: guiMount, title: 'Garden' });
   gui.close(); // the field comes first; the panel opens from its title bar
+  // Colours: a preset, or four of your own in the link. The address follows, so what you see is what you can share.
+  const paletteParams = {
+    palette: paletteFromSearch(location.search),
+    copyLink: async () => {
+      let done = 'Link copied';
+      try {
+        await navigator.clipboard.writeText(location.href);
+      } catch {
+        done = 'Copy the address bar'; // clipboard blocked: the address already holds the palette
+      }
+      copy.name(done);
+      setTimeout(() => copy.name('Copy link to this look'), 2000);
+    },
+  };
+  const applyPalette = (name: string) =>
+    parsePalette(name)!.forEach((c, i) => {
+      // plain values, as the shader's constants were: no colour-space conversion
+      uniform(field.material, `uPal${i}`).value.setRGB(...c, THREE.LinearSRGBColorSpace);
+    });
+  applyPalette(paletteParams.palette);
+  const looks = [...Object.keys(PRESETS)];
+  if (!looks.includes(paletteParams.palette)) looks.push(paletteParams.palette);
+  // the same choice as one row of dots at the bottom of the page, so it can be found without opening the panel
+  const dots = looks.map((name) => {
+    const [, b, c, d] = (PRESETS[name] ?? name).split(',').map((h) => `#${h.replace('#', '')}`);
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.title = name in PRESETS ? name : 'your colours';
+    dot.setAttribute('aria-label', dot.title);
+    dot.style.background = `linear-gradient(135deg, ${b} 22%, ${c} 52%, ${d} 82%)`;
+    dot.addEventListener('click', () => paletteCtl.setValue(name));
+    return dot;
+  });
+  document.querySelector('#looks')?.append(...dots);
+  const markDot = (name: string) => dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(looks[i] === name)));
+  markDot(paletteParams.palette);
+  const paletteCtl = gui.add(paletteParams, 'palette', looks).onChange((name: string) => {
+    applyPalette(name);
+    markDot(name);
+    history.replaceState(null, '', paletteLink(location.href, name));
+  });
+  const copy = gui.add(paletteParams, 'copyLink').name('Copy link to this look');
   const folder = gui.addFolder('Field');
   folder
     .add(guiParams, 'dispersion', 0.5, 3.0, 0.01)

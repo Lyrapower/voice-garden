@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { DEFAULT_PALETTE, parsePalette } from './palettes';
+
+const DEFAULT_COLOURS = parsePalette(DEFAULT_PALETTE)!; // a field nobody has coloured (the engine's) is deep-space
 import type { LiveUniforms } from './store';
 
 /** Typed uniform lookup: fails loudly if a shader uniform is renamed instead of writing to nothing. */
@@ -90,17 +93,17 @@ vec3 curlNoise(vec3 p) {
   return vec3(dy - dz, dz - dx, dx - dy);
 }
 
-// Deep-space palette: navy -> cyan -> magenta -> gold. x in [0, 1).
+// Four-colour palette, rim -> core; deep-space is navy -> cyan -> magenta -> gold. x in [0, 1).
+uniform vec3 uPal0;
+uniform vec3 uPal1;
+uniform vec3 uPal2;
+uniform vec3 uPal3;
 vec3 palette(float x) {
-  vec3 navy = vec3(0.10, 0.16, 0.52);
-  vec3 cyan = vec3(0.12, 0.78, 0.95);
-  vec3 magenta = vec3(0.92, 0.12, 0.72);
-  vec3 gold = vec3(1.0, 0.6, 0.12);
   x = fract(x) * 4.0;
-  if (x < 1.0) return mix(navy, cyan, x);
-  if (x < 2.0) return mix(cyan, magenta, x - 1.0);
-  if (x < 3.0) return mix(magenta, gold, x - 2.0);
-  return mix(gold, navy, x - 3.0);
+  if (x < 1.0) return mix(uPal0, uPal1, x);
+  if (x < 2.0) return mix(uPal1, uPal2, x - 1.0);
+  if (x < 3.0) return mix(uPal2, uPal3, x - 2.0);
+  return mix(uPal3, uPal0, x - 3.0);
 }
 
 float hash1(float n) { return fract(sin(n) * 43758.5453123); }
@@ -424,6 +427,10 @@ export function createParticleInstancedField(count: number, capacity = 200_000):
 
   const material = new THREE.ShaderMaterial({
     uniforms: {
+      uPal0: { value: new THREE.Color(...DEFAULT_COLOURS[0]) },
+      uPal1: { value: new THREE.Color(...DEFAULT_COLOURS[1]) },
+      uPal2: { value: new THREE.Color(...DEFAULT_COLOURS[2]) },
+      uPal3: { value: new THREE.Color(...DEFAULT_COLOURS[3]) },
       uCameraPos: { value: new THREE.Vector3() },
       uTime: { value: 0 },
       u_density: { value: 1 },

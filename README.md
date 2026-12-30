@@ -21,11 +21,23 @@ const garden = createGarden(canvas)
 garden.render(audio.currentTime, analyser)
 ```
 
+### Pick a colour, send the link
+
+<p align="center">
+<a href="https://lyrapower.github.io/voice-garden/"><img src="docs/look-deep-space.jpg" width="19%" alt="deep-space: cyan and magenta arms around a gold core"></a>
+<a href="https://lyrapower.github.io/voice-garden/?palette=sunset"><img src="docs/look-sunset.jpg" width="19%" alt="sunset: rose and peach"></a>
+<a href="https://lyrapower.github.io/voice-garden/?palette=aurora"><img src="docs/look-aurora.jpg" width="19%" alt="aurora: teal and green with a lilac core"></a>
+<a href="https://lyrapower.github.io/voice-garden/?palette=ember"><img src="docs/look-ember.jpg" width="19%" alt="ember: red and amber"></a>
+<a href="https://lyrapower.github.io/voice-garden/?palette=ice"><img src="docs/look-ice.jpg" width="19%" alt="ice: pale blue and white"></a>
+</p>
+
+Tap any picture to open that garden. The dots at the bottom of the page switch colours, and the address follows, so what you see is what you share. Your own four colours work too, rim to core: [`?palette=0b132b,3a506b,5bc0be,f8f9fa`](https://lyrapower.github.io/voice-garden/?palette=0b132b,3a506b,5bc0be,f8f9fa).
+
 ### Try it in 30 seconds
 
-1. Open the garden. The visual field is already moving, with no account, microphone or server required.
-2. Orbit the field and adjust the flow, glow or colour. For sound-reactive motion, use **Mic on** or **▶ Play demo track**.
-3. Choose **Snapshot → Save PNG**, or **Share** on supported browsers. Only the rendered image is shared; no audio or saved session is included.
+1. Open the garden. It is already moving: no account, no microphone, no server.
+2. Press **▶ Play demo track**, or **Mic on** and hum. Move the pointer to look around.
+3. **Snapshot → Save PNG** keeps the frame. Only the picture is saved or shared, never your audio.
 
 <sub>The film above is this field driven by the demo track, rendered with [voice-garden-render](https://github.com/Lyrapower/voice-garden-render).</sub>
 
@@ -41,7 +53,7 @@ npm run dev
 
 ## Why
 
-Most audio visualizers are bars and waveforms. Voice Garden treats sound more like weather: pitch, loudness and rhythm push 50k–200k particles around a slowly turning spiral, a nebula that breathes with the sound. You can orbit it, record it and replay it. It runs entirely in the browser, with no server and no upload.
+Most audio visualizers are bars and waveforms. Voice Garden treats sound more like weather: pitch, loudness and rhythm push 50k–200k particles around a slowly turning spiral, a nebula that breathes with the sound. You can look around it, record it and replay it. It runs entirely in the browser, with no server and no upload.
 
 ## Features
 
@@ -49,7 +61,7 @@ Most audio visualizers are bars and waveforms. Voice Garden treats sound more li
 - **Colour from the sound.** A deep-space palette (navy, cyan, magenta, gold) runs from the rim to the core and leans warmer as the sound gets brighter (spectral centroid); loudness and onsets push brightness and glow.
 - **Moves on its own, plays a demo track, listens to the microphone.** With no input a built-in generator keeps it moving. **▶ Play demo track** plays a 28-second dream-trance loop made entirely from code ([CC0](#license)) through the same analysis, looped sample-exactly with Web Audio. [Meyda](https://meyda.js.org/) extracts loudness (RMS), spectral centroid, dominant frequency and onsets ("beats") from Web Audio; these drive density, flow strength and colour.
 - **Record and replay sessions.** A session is saved as mono WAV plus particle keyframes in IndexedDB, on your device only. Replaying drives the field from the recording. **Record session** is in the Garden panel (top right).
-- **Live controls.** A settings panel for dispersion, particle size, flow speed, audio reactivity, bloom, colour drift and particle count.
+- **Live controls.** A settings panel for colours, dispersion, particle size, flow speed, audio reactivity, bloom, colour drift and particle count.
 - **Latency overlay.** Shows FPS and the audio-to-visual delay, so you can check the ≤ 80 ms target on your machine.
 - **Optional live stream.** It can also follow an external pitch stream over WebSocket or HTTP (see [Configuration](#configuration)).
 
@@ -77,6 +89,7 @@ flowchart LR
 
 | Setting | Range | Default | What it changes |
 | --- | --- | --- | --- |
+| palette | five presets, or four hex colours in the link | deep-space | colours from rim to core |
 | dispersion | 0.5–3 | 0.7 | size of the spiral |
 | particleSize | 0.5–3 | 0.6 | quad size |
 | flowSpeed | 0.1–2 | 1 | how fast the spiral turns and the particles stream |
@@ -112,7 +125,7 @@ Every push to `main` runs the tests and deploys the demo with [`.github/workflow
 
 ## Roadmap
 
-- Colour palettes and presets you can share as a link
+- Share the rest of the settings (flow, glow, size) in the link too
 - MIDI and OSC input alongside the microphone
 - A WebGPU compute path for 1M+ particles
 - Export a recorded session straight to video (today: [voice-garden-render](https://github.com/Lyrapower/voice-garden-render))
