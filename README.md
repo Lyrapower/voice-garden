@@ -134,6 +134,8 @@ Every push to `main` runs the tests and deploys the demo with [`.github/workflow
 
 Issues and pull requests are welcome. Issues labelled [`good first issue`](https://github.com/Lyrapower/voice-garden/labels/good%20first%20issue) are small and self-contained; questions and show-and-tell go in [Discussions](https://github.com/Lyrapower/voice-garden/discussions). Please run `npm test` and `npm run build` before opening a pull request.
 
+**Is the garden running in your player, page or show?** [Tell us where](https://github.com/Lyrapower/voice-garden/issues/new?template=using-it.yml), even if you stopped.
+
 ## License
 
 [MIT](LICENSE). `public/demo-track.mp3` is generated from code by [`scripts/make-demo-track.py`](scripts/make-demo-track.py) (numpy, scipy and ffmpeg, only needed to regenerate it) and is CC0.

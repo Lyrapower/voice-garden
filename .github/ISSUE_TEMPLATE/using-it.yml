@@ -1,0 +1,49 @@
+name: I'm using it
+description: 'Tell us where the garden runs: a player, a page, a show, a classroom'
+title: 'In use: '
+body:
+- type: markdown
+  attributes:
+    value: Two minutes, in any language. It tells us what to keep stable for you.
+- type: textarea
+  id: where
+  attributes:
+    label: Where does it run, and which part do you use?
+    placeholder: createGarden() in our web player / the page on a screen at an event / I copied the shader into my scene
+  validations:
+    required: true
+- type: input
+  id: since
+  attributes:
+    label: Since when? (roughly)
+    placeholder: December 2026
+  validations:
+    required: false
+- type: input
+  id: link
+  attributes:
+    label: Public link (optional)
+    description: A repository, a page or a CI run. Leave it empty if the work is private.
+  validations:
+    required: false
+- type: dropdown
+  id: still
+  attributes:
+    label: How is it going?
+    options:
+    - Tried it once
+    - Using it now
+    - Used it for more than a month
+    - Stopped using it
+  validations:
+    required: true
+- type: textarea
+  id: friction
+  attributes:
+    label: What got in the way, or what is missing?
+    description: If you stopped, the reason helps most.
+  validations:
+    required: false
+- type: markdown
+  attributes:
+    value: This issue is public. Leave out anything you cannot share.
